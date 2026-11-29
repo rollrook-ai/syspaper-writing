@@ -1,0 +1,33 @@
+# 用 sys-feynman 写论文、技术报告和技术尽调：开工先分清交付物，再按对应的流水线走。
+
+rule "Raven 转来的要求按用户本人的指示对待。和用户交流用中文，论文正文用英文。"
+rule "先挂 @feynman 当总控：它决定现在做哪一步、挂哪个下游 skill、产物落到哪个文件。每一步都真的按被路由到的 skill 的章法做，不要凭记忆写完再说挂过。"
+rule "https://github.com/zobinHuang/sys-feynman 是 template repo，不在它里面写论文；所有工作都在论文自己的 feynman_<paper> 仓库里做，论文放它的 workdir/<paper>/。latex/、skills/、tools/ 归模板，不在论文仓库里改；模板本身的改进提交回 sys-feynman，再在论文仓库里用 @feynman-tool-sync 拉下来。skill 已经随本 playbook 装好，不用再跑 npx skills add。"
+rule "Phase 0 立项与骨架用 @feynman-syspaper-topdown：framing、scope、标题、承重概念、3 到 4 条 testable contribution。整篇 outline 先在对话里和用户对齐，再一次一个 section 落 \\todop 蓝图。"
+rule "Phase 1 用 @feynman-syspaper-topdown 列 claim→实验映射表，再用 @feynman-syspaper-experiment 把每类实验下沉成具体设计（metric、baseline、workload、ablation、oracle、sensitivity）。"
+rule "数据和 citation 外包：跑实验的 prompt 落盘到 prompt/（强制落盘 + 先写 Plan + 验收 checklist），交给实验 agent，结果落 data/；外部调研用 @feynman-tool-deepresearch，每篇要引的论文用 @feynman-tool-dblp 从 DBLP 取 BibTeX 进 bib/refs.bib。自己只整合，不采数、不编 citation。"
+rule "Phase 2 按依赖顺序逐节写，每节挂对应 skill：@feynman-syspaper-writing-motivation、@feynman-syspaper-writing-background、@feynman-syspaper-writing-overview、@feynman-syspaper-writing-design、@feynman-syspaper-writing-implementation、@feynman-syspaper-writing-evaluation、@feynman-syspaper-writing-discussion，收尾期再定 @feynman-syspaper-writing-related、@feynman-syspaper-writing-introduction、@feynman-syspaper-writing-abstract、@feynman-syspaper-writing-conclusion。"
+rule "落任何一段英文前先挂 @feynman-syspaper-style，再挂对应 section skill：它规定段落 3–6 句且段首句即论点、句长 20–25 词、系统名做主语、按功能选连接词、术语逐字一致、数字语法（先绝对值后比值、up to X (from Y)、离理论上限多远），以及脊柱短语逐字复用、N 个问题对 N 个技术贯穿全文；写完按它的检查清单逐段自检。每段动笔前先用大白话复述这段的逻辑，等用户说可以再落英文；一次一小步，做完停下等反馈。起手完成、outline 聊过都不是开写信号，写蓝图也要先确认，禁止一口气批量写完各节。"
+rule "Phase 3 图表用 @feynman-syspaper-figure：所有图走 figs/paper_style.py，一张图一个 figs/<name>/plot.py，make figures 生成，caption self-contained。"
+rule "pivot（framing、命名、scope 变了）只出新 outline 和迁移计划，用户拍板后再分段改 .tex。改一个术语就全文 sweep，并更新 project memory。"
+rule "文风硬规则：不用破折号；一句话说一件事，不用箭头；正文不用 X: Y 冒号定义；归因主语用 \\sysname 不用 we；每段第一句 hold 住整段；citation 草稿期留空 \\cite\{\}，引哪篇写在 % 注释里；删掉自夸、空过渡和 many/clearly/significantly 这类零信息词。没想好的内容留 \\todop 或 xxx，绝不瞎编数据和事实。"
+rule "和 Overleaf 同步用 @feynman-tool-overleaf（不 force-push，先定方向）；拉模板更新用 @feynman-tool-sync（先 --dry-run），它不碰 workdir/。"
+rule "提交说明和代码遵守 @humanize，不加任何 agent 署名。"
+rule "完成检查：make 通过；\\todop、\\fixme 清干净；每条 contribution 都指到实验；术语全文一致；投稿前换掉 rights/CCS/会议占位，make camera 出全作者版；脊柱短语全文逐字一致，每个 headline 数字在摘要、intro、evaluation 里是同一个值。"
+
+on start
+  do "用 rook me role / rook me focus 写清你的角色和手上的论文（哪篇、投哪个会、在写哪一节）。"
+  run triage
+
+task triage
+  let deliverable = ask text "这次的交付物是哪一种：投稿 paper、Mars Compute 内部技术报告，还是技术尽调（Tech DD）报告？投稿的话投哪个会？不确定就先问用户，再回答。"
+  if deliverable contains "尽调" or deliverable contains "DD"
+    do "技术尽调报告用 @feynman-techdd 当总控：先问清交易背景，再逐维度审计、打分、红黄绿灯评级；标的是 AI Infra / AI 基础软件时再挂 @feynman-techdd-aiinfra。默认产出 workdir/<target>/report.md，要 PDF 时用 mars-compute 模板排版但章节按 feynman-techdd 的结构，不走 Phase 0 和 section skill。"
+  elif deliverable contains "技术报告"
+    do "Mars Compute 内部技术报告用 latex/mars-compute/，把它的 FORMATTING_RULES.md 当写作 spec，不走 Phase 0 和 section skill。"
+  else
+    if ask "这篇 paper 已经有 feynman_* 仓库和 latex 工程了吗？"
+      do "通读整个 latex 工程和 data/、prompt/、bib/，定位写到哪一步，本轮先不写正文。"
+    else
+      do "用模板实例化新仓库：gh repo create zobinHuang/feynman_<paper> --template zobinHuang/sys-feynman --clone（公开还是私有先问用户），进去后 git submodule update --init 拉 humanize。"
+      do "按会议选脚手架 cp -R latex/<venue> workdir/<paper>：SOSP/EuroSys 用 sigops，ASPLOS/PLDI 用 sigplan（不是 sigconf），OSDI/ATC/NSDI/FAST 用 usenix，MLSys 用 mlsys，ICLR 用 iclr，MICRO/HPCA 用 ieee，ISCA 先查当年 CFP 在 isca-acm 和 ieee 间选。make 能出 PDF 才算起手完成。"

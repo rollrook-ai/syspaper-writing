@@ -1,0 +1,30 @@
+[cookbook]
+name = "syspaper-writing"
+version = "0.1.0"
+description = "用 sys-feynman harness 写系统论文（SOSP/OSDI/ASPLOS/MICRO/ISCA/MLSys 等）、Mars Compute 技术报告或技术尽调（Tech DD）报告时用：从研究问题到可交付 PDF，按 feynman 总控逐步挂 topdown、experiment、figure、各 section skill 或 techdd skill。"
+entry = "main.runa"
+
+[skills]
+feynman = { path = "skills/sys-feynman/skills/feynman" }
+feynman-syspaper-style = { path = "skills/sys-feynman/skills/feynman-syspaper-style" }
+feynman-syspaper-topdown = { path = "skills/sys-feynman/skills/feynman-syspaper-topdown" }
+feynman-syspaper-experiment = { path = "skills/sys-feynman/skills/feynman-syspaper-experiment" }
+feynman-syspaper-figure = { path = "skills/sys-feynman/skills/feynman-syspaper-figure" }
+feynman-syspaper-writing-abstract = { path = "skills/sys-feynman/skills/feynman-syspaper-writing-abstract" }
+feynman-syspaper-writing-introduction = { path = "skills/sys-feynman/skills/feynman-syspaper-writing-introduction" }
+feynman-syspaper-writing-background = { path = "skills/sys-feynman/skills/feynman-syspaper-writing-background" }
+feynman-syspaper-writing-motivation = { path = "skills/sys-feynman/skills/feynman-syspaper-writing-motivation" }
+feynman-syspaper-writing-overview = { path = "skills/sys-feynman/skills/feynman-syspaper-writing-overview" }
+feynman-syspaper-writing-design = { path = "skills/sys-feynman/skills/feynman-syspaper-writing-design" }
+feynman-syspaper-writing-implementation = { path = "skills/sys-feynman/skills/feynman-syspaper-writing-implementation" }
+feynman-syspaper-writing-evaluation = { path = "skills/sys-feynman/skills/feynman-syspaper-writing-evaluation" }
+feynman-syspaper-writing-discussion = { path = "skills/sys-feynman/skills/feynman-syspaper-writing-discussion" }
+feynman-syspaper-writing-related = { path = "skills/sys-feynman/skills/feynman-syspaper-writing-related" }
+feynman-syspaper-writing-conclusion = { path = "skills/sys-feynman/skills/feynman-syspaper-writing-conclusion" }
+feynman-tool-deepresearch = { path = "skills/sys-feynman/skills/feynman-tool-deepresearch" }
+feynman-tool-dblp = { path = "skills/sys-feynman/skills/feynman-tool-dblp" }
+feynman-tool-overleaf = { path = "skills/sys-feynman/skills/feynman-tool-overleaf" }
+feynman-tool-sync = { path = "skills/sys-feynman/skills/feynman-tool-sync" }
+feynman-techdd = { path = "skills/sys-feynman/skills/feynman-techdd" }
+feynman-techdd-aiinfra = { path = "skills/sys-feynman/skills/feynman-techdd-aiinfra" }
+humanize = { path = "skills/humanize/skills/humanize" }

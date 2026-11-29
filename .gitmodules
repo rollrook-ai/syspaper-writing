@@ -1,0 +1,8 @@
+[submodule "skills/sys-feynman"]
+	path = skills/sys-feynman
+	url = https://github.com/zobinHuang/sys-feynman.git
+	shallow = true
+[submodule "skills/humanize"]
+	path = skills/humanize
+	url = https://github.com/zobinHuang/humanize.git
+	shallow = true
